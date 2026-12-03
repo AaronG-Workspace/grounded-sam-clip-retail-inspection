@@ -1,4 +1,4 @@
-# CST 620 Week 4: Vision-Language Pipeline for Retail Inspection
+# grounded-sam-clip-retail-inspection
 
 A proof of concept for shelf inspection with no per-product training. You type a description such as `cereal box` or `damaged cereal box`, and the pipeline returns boxes and masks. It chains three pretrained models, runs on CPU, and is evaluated zero-shot on a held-out split that was scored exactly once.
 
@@ -147,3 +147,7 @@ Then:
 - Docstrings and `CLAUDE.md` refer to spec files under `docs/`. Those files are not included here.
 - `frozen.json` and the `metrics.json` files record commit `5cf6471`, and `results/test_runs.log` records commit `053751b`. The history was rewritten before publishing, and those commits are now `a8b7417` and `0d8f267`. The rewrite removed the `docs/` folder and reworded one docstring line and some commit messages. No code logic, data or result file changed.
 - The three models are downloaded from the Hugging Face Hub and are not redistributed here.
+
+## Context
+
+Built as a course project for CST 620 Computer Vision, Week 4.
