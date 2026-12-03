@@ -41,6 +41,14 @@ What the numbers show:
 - **Dent size did not behave as expected.** With the CLIP check on, recall was 0.75 on subtle dents (9 of 12) and 0.07 on clear dents (2 of 27). All the subtle dents come from one product, so this may say more about that product than about dent size.
 - **Runtime is slow on CPU.** The test run took about 55 minutes for 30 images with 12 threads. Grounding DINO takes most of it, 95 seconds per image, because every image is run against all nine prompt wordings.
 
+![Grounding DINO per-word scores for one intact cereal box under four prompts](results/probe/s_showcase_0000__cereal_box_attribute__compare_20261005_220014.png)
+
+*Why the detector ignores "damaged". On an intact box, `damaged cereal box` scores 0.72, almost the same as `cereal box` at 0.73, because the word "damaged" adds only 0.09. The box gets flagged as damaged anyway.*
+
+<img src="results/demo/20261005_214137__s_showcase_0005__dented-cereal-box.png" width="340" alt="Overlay for the prompt 'dented cereal box': the intact box on the right is kept and the truly dented box on the left is rejected">
+
+*How the CLIP check trades errors. With the prompt `dented cereal box`, it kept the intact box on the right (check 0.55) and rejected the truly dented box on the left (check 0.27). This is a showcase image, which is never scored.*
+
 Full tables are in [results/test/](results/test/), including per-wording metrics with intervals ([sensitivity.csv](results/test/sensitivity.csv)), the stage-by-stage error table ([stage_table.csv](results/test/stage_table.csv)), calibration, and an overlay image for each of the 101 failures. The executed report with figures is [notebooks/report.ipynb](notebooks/report.ipynb).
 
 ## How the evaluation is protected
@@ -62,6 +70,10 @@ The source set is in [data/raw/synthetic/synthetic_retail_set/](data/raw/synthet
 - 6 real distractor objects and 16 backgrounds from Open Images, licensed CC BY 2.0
 
 [src/make_synth.py](src/make_synth.py) pastes product cutouts and drawn labels onto the backgrounds to build each split, and writes the exact masks as COCO annotations. Straight labels are rotated 0 to 2 degrees and misaligned labels 8 to 25 degrees.
+
+![The six showcase composites with their ground-truth outlines](data/synth/showcase/preview.png)
+
+*The six showcase composites, used only for demos. Outline colors show the ground truth: intact box, dented box, distractor, crooked label, and straight label.*
 
 There are no camera photos in this project. Credits for the Open Images photos are in [ATTRIBUTION.csv](data/raw/synthetic/synthetic_retail_set/ATTRIBUTION.csv).
 
